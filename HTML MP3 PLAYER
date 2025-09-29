@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My MP3 Player</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+<div class="w-96 bg-white shadow-lg rounded-2xl p-6">
+  <h2 class="text-xl font-semibold mb-4 text-gray-800">My Audio Player</h2>
+  
+  <audio id="audio" src="YOUR_MP3_LINK_HERE"></audio>
+
+  <div class="flex items-center justify-between space-x-4">
+    <button id="playBtn" class="bg-green-500 text-white px-4 py-2 rounded-full shadow hover:bg-green-600">
+      ▶️ Play
+    </button>
+    <input type="range" id="seekBar" value="0" class="flex-1 cursor-pointer">
+    <span id="time" class="text-sm text-gray-600 w-16 text-right">0:00</span>
+  </div>
+</div>
+
+<script>
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("playBtn");
+const seekBar = document.getElementById("seekBar");
+const time = document.getElementById("time");
+
+playBtn.addEventListener("click", () => {
+  if (audio.paused) {
+    audio.play();
+    playBtn.innerHTML = "⏸ Pause";
+  } else {
+    audio.pause();
+    playBtn.innerHTML = "▶️ Play";
+  }
+});
+
+audio.addEventListener("timeupdate", () => {
+  if (audio.duration) seekBar.value = (audio.currentTime / audio.duration) * 100;
+  const minutes = Math.floor(audio.currentTime / 60);
+  const seconds = Math.floor(audio.currentTime % 60).toString().padStart(2, "0");
+  time.textContent = `${minutes}:${seconds}`;
+});
+
+seekBar.addEventListener("input", () => {
+  audio.currentTime = (seekBar.value / 100) * audio.duration;
+});
+</script>
+
+</body>
+</html>
